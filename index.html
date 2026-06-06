@@ -1,0 +1,1642 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tokens to Burgers: Claim Audit</title>
+  <meta name="description" content="Evidence review of SemiAnalysis' water-footprint comparison between xAI Colossus 2 and In-N-Out burgers.">
+  <style>
+    :root {
+      --bg: #f7f8f6;
+      --paper: #ffffff;
+      --ink: #171a17;
+      --muted: #5d655f;
+      --subtle: #e1e6e0;
+      --line: #d3dbd3;
+      --green: #0f7a50;
+      --green-soft: #e5f4ec;
+      --teal: #147b83;
+      --teal-soft: #e3f2f2;
+      --amber: #9a6400;
+      --amber-soft: #fff2d2;
+      --red: #ad3535;
+      --red-soft: #fae5e3;
+      --blue: #285f91;
+      --blue-soft: #e5eef8;
+      --shadow: 0 12px 34px rgba(21, 31, 24, 0.08);
+      --radius: 8px;
+      color-scheme: light;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(23, 26, 23, 0.08);
+      background: rgba(247, 248, 246, 0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 760;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 58px 0 30px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 32px;
+      align-items: end;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(40px, 7vw, 74px);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .dek {
+      max-width: 710px;
+      margin: 24px 0 0;
+      color: #394039;
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.5;
+    }
+
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      min-height: 34px;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      padding: 7px 11px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .snapshot {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .snapshot h2 {
+      margin: 0;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    .verdict-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .verdict-list li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: start;
+      color: #2d332d;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      margin-top: 5px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+
+    .status-dot.green {
+      background: var(--green);
+    }
+
+    .status-dot.amber {
+      background: var(--amber);
+    }
+
+    .status-dot.red {
+      background: var(--red);
+    }
+
+    .metric-band {
+      padding: 16px 0 42px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .metric {
+      min-height: 140px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+
+    .metric-value {
+      display: block;
+      color: var(--ink);
+      font-size: clamp(27px, 4vw, 41px);
+      font-weight: 790;
+      line-height: 1;
+    }
+
+    .metric-label {
+      display: block;
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .bar-section {
+      padding: 4px 0 44px;
+    }
+
+    .balance {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+
+    .balance-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .balance-bar {
+      display: grid;
+      min-height: 18px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--subtle);
+      grid-template-columns: var(--strong, 1fr) var(--mostly, 1fr) var(--mixed, 1fr) var(--weak, 1fr) var(--bad, 1fr);
+    }
+
+    .balance-bar span:nth-child(1) {
+      background: var(--green);
+    }
+
+    .balance-bar span:nth-child(2) {
+      background: var(--teal);
+    }
+
+    .balance-bar span:nth-child(3) {
+      background: var(--amber);
+    }
+
+    .balance-bar span:nth-child(4) {
+      background: #c98428;
+    }
+
+    .balance-bar span:nth-child(5) {
+      background: var(--red);
+    }
+
+    section {
+      padding: 34px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(25px, 4vw, 38px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 560px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .note {
+      min-height: 210px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+
+    .note h3 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .note p {
+      margin: 12px 0 0;
+      color: #3c443d;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .audit-tools {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      margin: 20px 0 14px;
+    }
+
+    .search-box {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 0 13px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(20, 123, 131, 0.12);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .filter-button {
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      color: var(--muted);
+      padding: 0 12px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .filter-button.active {
+      border-color: var(--ink);
+      color: var(--ink);
+      box-shadow: inset 0 -3px 0 var(--green);
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      min-width: 980px;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    th,
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--subtle);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f0f3ef;
+      color: #424b43;
+      font-size: 12px;
+      font-weight: 760;
+      text-transform: uppercase;
+    }
+
+    tbody tr {
+      cursor: pointer;
+    }
+
+    tbody tr:hover,
+    tbody tr.active-row {
+      background: #f7faf7;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .claim-text {
+      max-width: 390px;
+      font-weight: 690;
+      color: var(--ink);
+    }
+
+    .category {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .support-cell,
+    .caveat-cell {
+      max-width: 340px;
+      color: #384039;
+    }
+
+    .caveat-cell {
+      color: #4f4638;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 27px;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 740;
+      white-space: nowrap;
+    }
+
+    .chip::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .chip.strong {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .chip.mostly {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .chip.mixed,
+    .chip.assumption {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .chip.weak {
+      background: #f8ead9;
+      color: #a8580a;
+    }
+
+    .chip.problem {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+      gap: 14px;
+      align-items: start;
+      margin-top: 14px;
+    }
+
+    .detail-panel,
+    .source-panel,
+    .method-panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      padding: 18px;
+    }
+
+    .detail-panel h3,
+    .source-panel h3,
+    .method-panel h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .detail-panel p,
+    .method-panel p {
+      margin: 10px 0 0;
+      color: #3c443d;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .detail-label {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 780;
+      text-transform: uppercase;
+    }
+
+    .source-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fbfcfb;
+      padding: 0 9px;
+      color: var(--blue);
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .calc {
+      min-height: 250px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      padding: 18px;
+    }
+
+    .calc h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 9px 0;
+      border-top: 1px solid var(--subtle);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .calc-row:first-of-type {
+      border-top: 0;
+    }
+
+    .calc-row strong {
+      text-align: right;
+      color: var(--ink);
+    }
+
+    .scenario {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .scenario-row {
+      display: grid;
+      grid-template-columns: 100px 1fr 72px;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      color: #394039;
+    }
+
+    .scenario-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--subtle);
+      overflow: hidden;
+    }
+
+    .scenario-fill {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--teal);
+    }
+
+    .source-catalog {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .source-catalog li {
+      min-height: 92px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      padding: 14px;
+    }
+
+    .source-catalog strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .source-catalog a {
+      font-size: 13px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .source-catalog span {
+      display: block;
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .method-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding-left: 18px;
+      color: #3d453d;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .footer {
+      padding: 34px 0 54px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .detail-grid,
+      .calc-grid,
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .source-catalog {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .shell {
+        width: min(100% - 22px, 1180px);
+      }
+
+      .nav {
+        align-items: flex-start;
+        min-height: auto;
+        padding: 12px 0;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .brand-title {
+        white-space: normal;
+      }
+
+      .hero {
+        padding-top: 38px;
+      }
+
+      h1 {
+        font-size: clamp(38px, 13vw, 54px);
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .audit-tools {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        justify-content: flex-start;
+      }
+
+      .filter-button {
+        flex: 1 1 auto;
+      }
+
+      .section-head {
+        display: grid;
+      }
+
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">W</div>
+        <div>
+          <p class="brand-title">Tokens to Burgers: Claim Audit</p>
+          <p class="brand-subtitle">SemiAnalysis water-footprint review</p>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Page">
+        <a href="#findings">Findings</a>
+        <a href="#claims">Claims</a>
+        <a href="#math">Math</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <h1>How well does the water math hold up?</h1>
+          <p class="dek">
+            I split SemiAnalysis' "From Tokens to Burgers" essay into atomic factual and computational claims, then checked them against public sources, technical references, and the article's own arithmetic.
+          </p>
+          <div class="meta-line">
+            <span class="meta-pill">Article published Jan. 15, 2026</span>
+            <span class="meta-pill">Checked June 6, 2026</span>
+            <span class="meta-pill">Static GitHub Pages page</span>
+          </div>
+        </div>
+        <aside class="snapshot" aria-label="Overall verdict">
+          <h2>Bottom line</h2>
+          <ul class="verdict-list">
+            <li><span class="status-dot green"></span><span>The qualitative cooling/accounting argument is mostly sound: water impact depends heavily on cooling design, power source, local scarcity, and whether reclaimed or potable water is used.</span></li>
+            <li><span class="status-dot amber"></span><span>The Colossus 2 estimate is plausible as a scenario, but many inputs are proprietary or inferred from satellite imagery and vendor assumptions.</span></li>
+            <li><span class="status-dot red"></span><span>At least one headline metric is internally inconsistent: 3.9 quadrillion tokens and 346M gallons imply about 11.3M tokens per gallon, not 8.9M.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="metric-band">
+      <div class="shell metrics" id="metricCards"></div>
+    </section>
+
+    <section class="bar-section" aria-label="Evidence balance">
+      <div class="shell balance">
+        <div class="balance-head">
+          <span>Evidence balance across extracted claims</span>
+          <span id="balanceLabel">Loading</span>
+        </div>
+        <div class="balance-bar" id="balanceBar" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="findings">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Findings</h2>
+          <p>Close restatements are merged once. Grades measure whether public evidence supports the specific claim, not whether the article's broader argument is persuasive.</p>
+        </div>
+        <div class="notes-grid">
+          <article class="note">
+            <h3>The article is strongest on definitions</h3>
+            <p>Its distinction between withdrawals and consumption, direct site water and upstream electricity or manufacturing water, and green/blue/grey food water footprints is well supported by water-footprint and data-center literature.</p>
+          </article>
+          <article class="note">
+            <h3>The Colossus model is scenario-grade</h3>
+            <p>Public reporting supports the existence of a very large xAI Memphis buildout and a hybrid cooling story. The exact equipment counts, operating hours, evaporative share, PUE, chip allocation, and output-token rate are not independently verifiable from public sources.</p>
+          </article>
+          <article class="note">
+            <h3>The water-reuse plant claim aged badly</h3>
+            <p>The article said xAI was already building a large recycling plant. Later April and May 2026 reporting says the project was paused or sidelined, while a June 2026 land transaction suggests it may still be planned. The January claim is therefore dated and only partly reliable now.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="claims">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Claims Audit</h2>
+          <p>Click any row to see source links and a fuller support/caveat note.</p>
+        </div>
+        <div class="audit-tools">
+          <label>
+            <span class="sr-only">Search claims</span>
+            <input id="claimSearch" class="search-box" type="search" placeholder="Search claims, evidence, caveats, or categories">
+          </label>
+          <div class="filters" id="filters" aria-label="Claim grade filters"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Claim</th>
+                <th scope="col">Grade</th>
+                <th scope="col">Support</th>
+                <th scope="col">Dis-supporting or cautionary information</th>
+                <th scope="col">Area</th>
+              </tr>
+            </thead>
+            <tbody id="claimsBody"></tbody>
+          </table>
+        </div>
+        <div class="detail-grid">
+          <article class="detail-panel" id="claimDetail" aria-live="polite"></article>
+          <aside class="source-panel">
+            <h3>Grade key</h3>
+            <p class="detail-label">Strong</p>
+            <p>Multiple reliable public sources support the specific claim.</p>
+            <p class="detail-label">Mostly</p>
+            <p>The claim is directionally well supported, but has scope, timing, or measurement caveats.</p>
+            <p class="detail-label">Mixed</p>
+            <p>Evidence supports some pieces but leaves important assumptions or alternative interpretations.</p>
+            <p class="detail-label">Weak</p>
+            <p>The claim depends on proprietary, inferred, or under-sourced inputs.</p>
+            <p class="detail-label">Problem</p>
+            <p>The public record or arithmetic conflicts with the claim.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="math">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Math Check</h2>
+          <p>The article's central gallons estimate reproduces almost exactly from its stated inputs. The token-per-gallon headline does not.</p>
+        </div>
+        <div class="calc-grid">
+          <article class="calc">
+            <h3>Colossus 2 scenario</h3>
+            <div class="calc-row"><span>400 MW x 70% x 8,760h</span><strong>2.45 TWh IT</strong></div>
+            <div class="calc-row"><span>PUE 1.15 total heat/electricity</span><strong>2.82 TWh</strong></div>
+            <div class="calc-row"><span>30% wet hours x 0.45 gal/kWh x 70% adiabatic effect</span><strong>267M gal</strong></div>
+            <div class="calc-row"><span>Blowdown at 25% of evaporated water</span><strong>66.6M gal</strong></div>
+            <div class="calc-row"><span>Chips: 64M gal over 5 years</span><strong>12.8M gal/yr</strong></div>
+            <div class="calc-row"><span>Recomputed total</span><strong>346.0M gal/yr</strong></div>
+          </article>
+          <article class="calc">
+            <h3>In-N-Out comparison</h3>
+            <div class="calc-row"><span>2024 sales / units from Technomic page</span><strong>$5.67M per store</strong></div>
+            <div class="calc-row"><span>Article assumption</span><strong>$5.8M per store</strong></div>
+            <div class="calc-row"><span>60% burger revenue / $5.80</span><strong>600k burgers</strong></div>
+            <div class="calc-row"><span>245 gal blue-water beef estimate</span><strong>147M gal/store</strong></div>
+            <div class="calc-row"><span>Colossus / store estimate</span><strong>2.35 stores</strong></div>
+            <div class="calc-row"><span>Article phrasing</span><strong>about 2.5 stores</strong></div>
+          </article>
+          <article class="calc">
+            <h3>Token headline</h3>
+            <div class="calc-row"><span>3.9Q tokens / 346M gallons</span><strong>11.3M tokens/gal</strong></div>
+            <div class="calc-row"><span>Article claim</span><strong>8.9M tokens/gal</strong></div>
+            <div class="calc-row"><span>11.3M x 245 gal</span><strong>2.76B tokens/burger</strong></div>
+            <div class="calc-row"><span>30 prompts/day x 375 tokens</span><strong>11,250 tokens/day</strong></div>
+            <div class="calc-row"><span>2.76B / 11,250 / 365</span><strong>673 years</strong></div>
+            <div class="calc-row"><span>Article claim</span><strong>668 years</strong></div>
+          </article>
+        </div>
+        <div class="method-panel" style="margin-top: 12px;">
+          <h3>Scenario sensitivity</h3>
+          <p>The article itself notes the estimate is dominated by evaporative cooling assumptions. Reusing its scenario frame:</p>
+          <div class="scenario">
+            <div class="scenario-row"><span>All dry</span><span class="scenario-track"><span class="scenario-fill" style="width: 8%; background: var(--green);"></span></span><strong>80M gal</strong></div>
+            <div class="scenario-row"><span>Article case</span><span class="scenario-track"><span class="scenario-fill" style="width: 35%;"></span></span><strong>346M gal</strong></div>
+            <div class="scenario-row"><span>All wet</span><span class="scenario-track"><span class="scenario-fill" style="width: 100%; background: var(--amber);"></span></span><strong>1.0B gal</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Method</h2>
+          <p>This is a public-source evidence audit, not a full LCA or engineering due diligence report.</p>
+        </div>
+        <div class="method-panel">
+          <ol class="method-list">
+            <li>Read the SemiAnalysis article and split factual, technical, and numerical statements into atomic claims.</li>
+            <li>Checked claims against public sources available by June 6, 2026, prioritizing primary or technical sources where possible.</li>
+            <li>Recomputed the article's scenario arithmetic from the stated inputs.</li>
+            <li>Flagged current-status drift separately from original-publication support, especially for the xAI water-reuse plant.</li>
+            <li>Collapsed repeated claims, but kept separate claims when a number, source type, or conclusion changed the support level.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Sources</h2>
+          <p>Each claim row links to the subset used for that assessment.</p>
+        </div>
+        <ul class="source-catalog" id="sourceCatalog"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      Built as a static, no-build webpage. The assessment is based on public evidence and arithmetic checks; private xAI design data, In-N-Out supplier volumes, and exact accelerator manufacturing allocation were not available.
+    </div>
+  </footer>
+
+  <script>
+    const sources = {
+      semi: {
+        title: "SemiAnalysis: From Tokens to Burgers",
+        url: "https://newsletter.semianalysis.com/p/from-tokens-to-burgers-a-water-footprint",
+        note: "Source article under review."
+      },
+      wfn: {
+        title: "Water Footprint Network definitions",
+        url: "https://www.waterfootprint.org/water-footprint-2/what-is-a-water-footprint/",
+        note: "Defines green, blue, and grey water footprint concepts."
+      },
+      npj: {
+        title: "npj Clean Water: Data centre water consumption",
+        url: "https://www.nature.com/articles/s41545-021-00101-w",
+        note: "Technical review of direct and indirect data-center water consumption."
+      },
+      lbnl: {
+        title: "LBNL: 2024 United States Data Center Energy Usage Report",
+        url: "https://escholarship.org/uc/item/32d6m0d1",
+        note: "US data-center energy and WUE reporting context."
+      },
+      equinix: {
+        title: "Equinix: What is WUE?",
+        url: "https://blog.equinix.com/blog/2024/11/13/what-is-water-usage-effectiveness-wue-in-data-centers/",
+        note: "Industry explanation of WUE and its direct/indirect limitation."
+      },
+      cooling: {
+        title: "Uptime Institute: Dry cooling energy performance",
+        url: "https://intelligence.uptimeinstitute.com/resource/dry-cooling-energy-performance-can-rival-evaporative-cooling",
+        note: "Water and energy tradeoffs for dry, adiabatic, and evaporative cooling."
+      },
+      techtarget: {
+        title: "TechTarget: Adiabatic cooling",
+        url: "https://www.techtarget.com/whatis/definition/adiabatic-cooling",
+        note: "Adiabatic systems use less water than evaporative systems."
+      },
+      nvidia: {
+        title: "NVIDIA GB200 NVL72",
+        url: "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+        note: "Official description of the rack-scale liquid-cooled GB200 NVL72 system."
+      },
+      hpe: {
+        title: "HPE quickspecs: NVIDIA GB200 NVL72 by HPE",
+        url: "https://www.hpe.com/psnow/downloadDoc/NVIDIA%20GB200%20NVL72%20by%20HPE%20QuickSpecs-a50009224enw.pdf",
+        note: "Vendor docs give rack power and cooling-distribution context."
+      },
+      tom_colossus: {
+        title: "Tom's Hardware: Colossus 2 cooling-capacity analysis",
+        url: "https://www.tomshardware.com/tech-industry/artificial-intelligence/elon-musks-xai-colossus-2-is-nowhere-near-1-gigawatt-capacity-satellite-imagery-suggests-despite-claims-site-only-has-350-megawatts-of-cooling-capacity",
+        note: "Public reporting based on satellite imagery and Epoch AI analysis."
+      },
+      tom_200k: {
+        title: "Tom's Hardware: Colossus 200,000 GPUs",
+        url: "https://www.tomshardware.com/tech-industry/artificial-intelligence/musks-colossus-is-fully-operational-with-200-000-gpus-backed-by-tesla-batteries-phase-2-to-consume-300-mw-enough-to-power-300-000-homes",
+        note: "Public report of Colossus GPU count and power scale."
+      },
+      action: {
+        title: "Action News 5: xAI pauses Memphis water-recycling plan",
+        url: "https://www.actionnews5.com/2026/04/09/xai-pauses-plans-build-water-recycling-plant-memphis/",
+        note: "April 2026 local reporting on a pause in xAI's water-reuse facility."
+      },
+      politico: {
+        title: "Politico E&E: xAI sidelines water-reuse project",
+        url: "https://www.eenews.net/articles/xai-sidelines-major-water-reuse-project-as-ipo-looms/",
+        note: "May 2026 reporting on the stalled water-reuse commitment."
+      },
+      commercial: {
+        title: "Commercial Appeal: xAI land deal for greywater plant",
+        url: "https://www.commercialappeal.com/story/money/business/development/2026/06/05/xai-city-of-memphis-finalize-land-deal-for-colossus-greywater-plant/90428016007/",
+        note: "June 2026 report indicating the land deal for the greywater facility was finalized."
+      },
+      azfamily: {
+        title: "AZFamily: Tucson rejects Amazon-linked data center",
+        url: "https://www.azfamily.com/2025/08/09/tucson-rejects-amazon-linked-data-center-amid-water-energy-concerns/",
+        note: "Arizona example of a project rejected amid water and energy concerns."
+      },
+      rb: {
+        title: "Restaurant Business: In-N-Out Burger 2025 Top 500 page",
+        url: "https://www.restaurantbusinessonline.com/top-500-chains-2025/n-out-burger",
+        note: "Technomic estimate: 2024 sales $2.355B and 415 units."
+      },
+      inout_quality: {
+        title: "In-N-Out: Food Quality",
+        url: "https://www.in-n-out.com/menu/food-quality",
+        note: "Official fresh beef and food-quality claims."
+      },
+      inout_media: {
+        title: "In-N-Out: Media kit",
+        url: "https://www.in-n-out.com/mediakit/Default.aspx",
+        note: "Official statement on fresh, never-frozen patties and in-house patty facilities."
+      },
+      rotz: {
+        title: "Rotz et al. 2019: Environmental footprints of beef cattle production",
+        url: "https://www.sciencedirect.com/science/article/pii/S0308521X18305675",
+        note: "Regional US beef environmental footprint study."
+      },
+      jas: {
+        title: "Journal of Animal Science: US beef water intensity",
+        url: "https://academic.oup.com/jas/article/100/11/skac297/6692300",
+        note: "Discusses green and blue water intensity for US beef."
+      },
+      semi_water: {
+        title: "Deloitte: Semiconductor sustainability",
+        url: "https://www.deloitte.com/us/en/insights/industry/technology/technology-media-and-telecom-predictions/2024/semiconductor-sustainability-forecast.html",
+        note: "Global chip-industry water use and recycling context."
+      },
+      fab_water: {
+        title: "Semiconductor fab water-use study",
+        url: "https://www.sciencedirect.com/science/article/am/pii/S2212371719300150",
+        note: "Water-use intensity approach for semiconductor manufacturing."
+      },
+      hach: {
+        title: "Hach: Water quality for semiconductors",
+        url: "https://sea.hach.com/industries/semiconductors-electronics",
+        note: "Ultrapure water use in semiconductor fabrication."
+      }
+    };
+
+    const claims = [
+      {
+        id: "c01",
+        category: "Public context",
+        grade: "mostly",
+        claim: "Data-center water use is under increasing scrutiny and can stop or slow projects in water-constrained regions such as Arizona.",
+        support: "Local and national reporting documents backlash, including Tucson's rejection of Project Blue amid water and energy concerns.",
+        caveat: "The article says projects were paused or canceled in places like Arizona. The public examples support the pattern, but each project also involves power, noise, land-use, and governance concerns.",
+        sources: ["azfamily", "npj", "lbnl"]
+      },
+      {
+        id: "c02",
+        category: "Public context",
+        grade: "mixed",
+        claim: "The debate is often overstated and driven by misleading calculations.",
+        support: "There really is widespread confusion between withdrawals, consumption, potable versus reclaimed water, and direct versus indirect water.",
+        caveat: "This is an interpretive claim. Some critical coverage is technically sloppy, but local scarcity, aquifer draw, air pollution, and infrastructure strain are still real issues.",
+        sources: ["semi", "wfn", "npj", "action", "politico"]
+      },
+      {
+        id: "c03",
+        category: "Accounting",
+        grade: "mostly",
+        claim: "There is no single exact standard for counting a data center's full water footprint.",
+        support: "WUE exists as an operational metric, but sources note that WUE mostly covers direct site water and can miss indirect power-generation water or supply-chain water.",
+        caveat: "Saying there is no standard at all is too broad. WUE is a recognized metric; the gap is comprehensive, comparable full-scope accounting.",
+        sources: ["equinix", "lbnl", "npj"]
+      },
+      {
+        id: "c04",
+        category: "Accounting",
+        grade: "strong",
+        claim: "Water withdrawal and water consumption are different: withdrawn water can be returned, while consumed water is evaporated or otherwise unavailable locally.",
+        support: "This is a standard hydrology and water-footprint distinction, and it is crucial for interpreting cooling and food-production claims.",
+        caveat: "Returned water can still matter if it is warmer, lower quality, or returned in a different place or time.",
+        sources: ["wfn", "npj"]
+      },
+      {
+        id: "c05",
+        category: "Accounting",
+        grade: "mostly",
+        claim: "A useful data-center assessment should distinguish direct cooling water, electricity-generation water, and manufacturing supply-chain water.",
+        support: "Data-center water literature explicitly separates direct on-site use and indirect electricity-related water. Chip manufacturing also has substantial UPW demand.",
+        caveat: "This frame is useful but incomplete; construction, upstream fuel, water stress, wastewater quality, and local rights can also matter.",
+        sources: ["npj", "lbnl", "semi_water", "fab_water"]
+      },
+      {
+        id: "c06",
+        category: "Cooling",
+        grade: "strong",
+        claim: "Closed-loop liquid or dry cooling can use little ongoing water beyond initial fill and small losses.",
+        support: "Industry sources describe dry cooling and closed loops as near-zero ongoing water consumption compared with evaporative systems.",
+        caveat: "Dry cooling can raise energy demand, and indirect water from electricity can still exist.",
+        sources: ["cooling", "equinix", "npj"]
+      },
+      {
+        id: "c07",
+        category: "Cooling",
+        grade: "strong",
+        claim: "Wet evaporative cooling consumes water because a portion evaporates to reject heat.",
+        support: "This is basic evaporative-cooling physics and is reflected in data-center water literature.",
+        caveat: "The exact gallons per kWh depend on climate, approach temperature, cycles of concentration, controls, and water treatment.",
+        sources: ["npj", "techtarget", "cooling"]
+      },
+      {
+        id: "c08",
+        category: "Cooling",
+        grade: "mostly",
+        claim: "Adiabatic systems sit between dry coolers and wet cooling towers, using less water than full evaporative cooling but more than all-dry operation.",
+        support: "Technical references describe adiabatic cooling as an evaporative assist or pre-cooling mode that reduces water use versus traditional evaporative systems.",
+        caveat: "Actual performance depends heavily on controls and local weather; adiabatic equipment can behave very differently across sites.",
+        sources: ["techtarget", "cooling", "npj"]
+      },
+      {
+        id: "c09",
+        category: "Power",
+        grade: "mostly",
+        claim: "Power-generation water burden depends on the electricity source; wind and solar have low operational water, while thermoelectric generation can consume water.",
+        support: "Data-center water studies treat electricity generation as a major indirect water channel and show large variation by grid mix.",
+        caveat: "The article's specific Colossus analysis gives limited treatment to on-site turbine configuration, grid imports, and upstream fuel water.",
+        sources: ["npj", "lbnl"]
+      },
+      {
+        id: "c10",
+        category: "Chips",
+        grade: "strong",
+        claim: "Semiconductor manufacturing uses significant volumes of ultrapure water and creates wastewater-management needs.",
+        support: "Semiconductor sustainability and fab references consistently describe fabs as major UPW users.",
+        caveat: "Water per finished accelerator is difficult to allocate because wafers contain many dies, yields vary, packaging differs, and recycling rates vary by fab.",
+        sources: ["semi_water", "fab_water", "hach"]
+      },
+      {
+        id: "c11",
+        category: "Chips",
+        grade: "weak",
+        claim: "The water footprint per accelerator can reach hundreds to thousands of gallons before deployment.",
+        support: "The direction is plausible given UPW-intensive wafer processing and advanced packaging.",
+        caveat: "The exact per-accelerator range is not transparent publicly and depends on die size, yield, package, allocation method, electricity water, and fab recycling.",
+        sources: ["semi", "fab_water", "semi_water"]
+      },
+      {
+        id: "c12",
+        category: "Colossus",
+        grade: "mostly",
+        claim: "xAI's first Colossus cluster reached about 200,000 GPUs.",
+        support: "Multiple public reports cite xAI's doubling from 100,000 to about 200,000 GPUs.",
+        caveat: "Public counts rely on company/Musk statements and media reporting rather than audited infrastructure disclosure.",
+        sources: ["tom_200k"]
+      },
+      {
+        id: "c13",
+        category: "Colossus",
+        grade: "mixed",
+        claim: "Colossus 2 is a near-term expansion at enormous scale, potentially moving toward 1 GW or more.",
+        support: "Public reporting and satellite-image analysis support a very large Memphis expansion with hundreds of megawatts of visible cooling capacity and claims of a 1 GW goal.",
+        caveat: "Current capacity, schedule, and achievable full-power operation are contested and not official in a detailed engineering disclosure.",
+        sources: ["tom_colossus", "tom_200k"]
+      },
+      {
+        id: "c14",
+        category: "Colossus",
+        grade: "weak",
+        claim: "The article's modeled Colossus 2 case uses 400 MW of critical IT load.",
+        support: "The number is plausible relative to public estimates of about 350 MW cooling capacity and the scale of the reported buildout.",
+        caveat: "It remains a model input, not a verified public facility rating. Public reporting says full 1 GW claims were not yet matched by observed cooling capacity in January 2026.",
+        sources: ["semi", "tom_colossus"]
+      },
+      {
+        id: "c15",
+        category: "Colossus",
+        grade: "weak",
+        claim: "The facility has roughly 130 dry coolers and 135 adiabatic units.",
+        support: "This is consistent with the article's visible-equipment/satellite methodology.",
+        caveat: "I did not find an independent public equipment schedule confirming those counts. Equipment identity and capacity from imagery can be uncertain.",
+        sources: ["semi", "tom_colossus"]
+      },
+      {
+        id: "c16",
+        category: "Colossus",
+        grade: "weak",
+        claim: "Colossus 2 will use a PUE around 1.15 and a 70% average utilization rate.",
+        support: "Both assumptions are plausible for a modern high-density facility and used consistently in the article's arithmetic.",
+        caveat: "No public measured PUE or utilization record for this specific facility was found. These values drive the water estimate.",
+        sources: ["semi", "lbnl"]
+      },
+      {
+        id: "c17",
+        category: "Cooling",
+        grade: "mostly",
+        claim: "The server-side liquid loop does not itself evaporate much water; evaporative loss occurs on the facility heat-rejection side.",
+        support: "Closed IT liquid loops and facility heat-rejection loops are standard architecture distinctions for liquid-cooled racks.",
+        caveat: "Commissioning, maintenance, leaks, treatment, and blowdown still matter, and vendor-specific designs vary.",
+        sources: ["nvidia", "hpe", "cooling"]
+      },
+      {
+        id: "c18",
+        category: "Water reuse",
+        grade: "problem",
+        claim: "xAI is already building one of the largest water-recycling plants near T.E. Maxson to serve Colossus.",
+        support: "There was a public groundbreaking and land/facility plan, and June 2026 reporting indicates the land deal for a greywater plant was finalized.",
+        caveat: "Later April and May 2026 reporting says xAI paused or sidelined the project. As of June 6, 2026, the January 'already building' framing is dated and not enough by itself.",
+        sources: ["semi", "action", "politico", "commercial"]
+      },
+      {
+        id: "c19",
+        category: "Water reuse",
+        grade: "mostly",
+        claim: "Using treated effluent for cooling can reduce competition with potable water.",
+        support: "That is generally true if the reclaimed supply replaces drinking-water withdrawals and is available in sufficient volume.",
+        caveat: "It does not eliminate local impacts: treatment energy, discharge quality, supply reliability, aquifer draw before completion, and public governance still matter.",
+        sources: ["npj", "action", "politico"]
+      },
+      {
+        id: "c20",
+        category: "Accounting",
+        grade: "strong",
+        claim: "A headline such as '1 million gallons per day' can be misleading without source, use, return-flow, and time-period context.",
+        support: "This follows directly from withdrawal versus consumption and direct versus indirect water accounting.",
+        caveat: "Large daily withdrawals can still be locally material even if the accounting language is imprecise.",
+        sources: ["wfn", "npj", "equinix"]
+      },
+      {
+        id: "c21",
+        category: "Model math",
+        grade: "mostly",
+        claim: "The article's stated Colossus 2 assumptions reproduce about 346M gallons per year.",
+        support: "Recomputing the stated inputs gives about 346.0M gallons per year: 267M evaporation, 66.6M blowdown, and 12.8M annualized chips.",
+        caveat: "The output is only as strong as the assumptions. The model blends consumption and blowdown/withdrawal in a way readers should track carefully.",
+        sources: ["semi"]
+      },
+      {
+        id: "c22",
+        category: "Model math",
+        grade: "mixed",
+        claim: "The modeled WUE is about 0.51 L/kWh.",
+        support: "Using the article's gallon estimate and IT energy denominator gets roughly 0.53 L/kWh, close to the claimed value.",
+        caveat: "WUE conventionally uses site water over IT energy; including annualized chip manufacturing and blowdown makes the comparison less standard.",
+        sources: ["semi", "equinix", "lbnl"]
+      },
+      {
+        id: "c23",
+        category: "Model math",
+        grade: "mostly",
+        claim: "If Colossus 2 were all-dry the estimate falls near 80M gal/year, and if all-wet it rises near 1B gal/year.",
+        support: "Those sensitivity figures are consistent with the article's model structure and show why evaporative hours dominate.",
+        caveat: "They are scenario outputs, not measured operating outcomes.",
+        sources: ["semi", "cooling"]
+      },
+      {
+        id: "c24",
+        category: "In-N-Out",
+        grade: "strong",
+        claim: "In-N-Out has more than 400 restaurants.",
+        support: "Restaurant Business/Technomic reports 415 US units for 2024.",
+        caveat: "Unit count changes over time; the 2024 figure is enough to support the article's greater-than-400 claim.",
+        sources: ["rb"]
+      },
+      {
+        id: "c25",
+        category: "In-N-Out",
+        grade: "mostly",
+        claim: "A typical In-N-Out location generates about $5.8M in annual revenue.",
+        support: "Technomic data reported by Restaurant Business gives $2.355B in 2024 sales and 415 units, or about $5.67M per unit. That is close to $5.8M.",
+        caveat: "It is a chain-level average and may not equal a typical store. Technomic labels the sales as an estimate.",
+        sources: ["rb"]
+      },
+      {
+        id: "c26",
+        category: "In-N-Out",
+        grade: "strong",
+        claim: "In-N-Out emphasizes fresh, never-frozen beef made in its own patty facilities.",
+        support: "In-N-Out's official food-quality page and media kit say patties are fresh, 100% USDA ground chuck, produced and delivered fresh, and never frozen.",
+        caveat: "This supports freshness and logistics, not exact ranch-level sourcing or regional cattle water intensity.",
+        sources: ["inout_quality", "inout_media"]
+      },
+      {
+        id: "c27",
+        category: "In-N-Out",
+        grade: "weak",
+        claim: "60% of an average In-N-Out store's revenue comes from beef products.",
+        support: "The assumption is plausible given In-N-Out's narrow burger-heavy menu.",
+        caveat: "I found no public audited sales mix. Fries, drinks, shakes, combos, tax, and add-ons could change the implied burger count materially.",
+        sources: ["semi", "inout_quality"]
+      },
+      {
+        id: "c28",
+        category: "In-N-Out",
+        grade: "weak",
+        claim: "$5.80 is a reasonable average revenue per burger, implying about 600,000 burgers per store per year.",
+        support: "The arithmetic is correct if the $5.8M revenue, 60% beef-product share, and $5.80 burger revenue assumptions hold.",
+        caveat: "Average check and product mix are not publicly pinned down. Regional menu prices vary, and combos include non-burger revenue.",
+        sources: ["semi", "rb"]
+      },
+      {
+        id: "c29",
+        category: "Beef water",
+        grade: "strong",
+        claim: "Food water-footprint claims vary depending on whether green, blue, and grey water are included.",
+        support: "Water Footprint Network definitions explicitly separate these components, and beef-water literature treats them separately.",
+        caveat: "A blue-water-only comparison answers a narrower scarcity question, not total ecosystem appropriation or pollution impact.",
+        sources: ["wfn", "jas", "rotz"]
+      },
+      {
+        id: "c30",
+        category: "Beef water",
+        grade: "strong",
+        claim: "Most beef water footprint is upstream in feed and cattle production, not restaurant tap water.",
+        support: "Beef-water literature attributes most water use to feed/forage production and distinguishes green from blue water.",
+        caveat: "Restaurant operations still use water, but they are small relative to beef supply-chain water under most footprint accounting.",
+        sources: ["jas", "rotz"]
+      },
+      {
+        id: "c31",
+        category: "Beef water",
+        grade: "mostly",
+        claim: "Southwestern or western beef can have higher blue-water intensity than wetter US regions.",
+        support: "Rotz et al. report large regional variation in blue-water intensity, with arid-region production often much higher due to irrigation needs.",
+        caveat: "In-N-Out's actual cattle supply chain is not public enough to map cleanly to one Rotz region.",
+        sources: ["rotz", "jas", "inout_media"]
+      },
+      {
+        id: "c32",
+        category: "Beef water",
+        grade: "mixed",
+        claim: "A Double-Double's beef can be assigned about 245 gallons of blue water.",
+        support: "The estimate is plausible if one applies high regional blue-water intensities to the beef portion and adjusts from carcass to retail/product weight.",
+        caveat: "The article does not expose every conversion. Patty weight, shrink, boneless/carcass conversion, dairy-beef inclusion, supplier geography, and allocation could shift the number substantially.",
+        sources: ["semi", "rotz", "jas"]
+      },
+      {
+        id: "c33",
+        category: "Comparison",
+        grade: "mostly",
+        claim: "Using the article's assumptions, one In-N-Out store's beef water footprint is about 147M gallons per year.",
+        support: "600,000 burgers x 245 gallons equals 147M gallons.",
+        caveat: "The burger count and per-burger footprint are both scenario assumptions, so the final store footprint should be treated as approximate.",
+        sources: ["semi", "rb", "rotz"]
+      },
+      {
+        id: "c34",
+        category: "Comparison",
+        grade: "mostly",
+        claim: "Colossus 2's annual water footprint is roughly 2.5 In-N-Out stores.",
+        support: "346M / 147M equals 2.35, so 'about 2.5' is a fair rounded comparison under the article's assumptions.",
+        caveat: "Because both sides are scenario estimates, the ratio is not a measured fact. It also compares different kinds of water impact and local scarcity.",
+        sources: ["semi", "rb", "rotz"]
+      },
+      {
+        id: "c35",
+        category: "Token output",
+        grade: "weak",
+        claim: "Colossus 2 could support 3.9 quadrillion output tokens per year.",
+        support: "The number may be plausible as a modeling assumption for a huge GB200-class inference/training cluster.",
+        caveat: "The article does not provide public throughput, utilization, workload mix, or model assumptions sufficient to verify this number.",
+        sources: ["semi", "nvidia", "hpe"]
+      },
+      {
+        id: "c36",
+        category: "Token output",
+        grade: "problem",
+        claim: "346M gallons and 3.9Q output tokens imply 8.9M tokens per gallon.",
+        support: "None from the arithmetic as written.",
+        caveat: "3.9Q / 346M is about 11.3M tokens per gallon. The article's 8.9M figure would imply about 3.08Q tokens, not 3.9Q.",
+        sources: ["semi"]
+      },
+      {
+        id: "c37",
+        category: "Token output",
+        grade: "mostly",
+        claim: "A burger's 245-gallon footprint corresponds to about 2.7B output tokens and around 668 years of 30 prompts/day at 375 output tokens each.",
+        support: "Using the corrected 11.3M tokens/gallon, 245 gallons gives 2.76B tokens. Dividing by 11,250 tokens/day gives about 673 years, close to 668.",
+        caveat: "This depends on the unsupported 3.9Q annual token assumption and the per-burger water estimate. It also uses output tokens only.",
+        sources: ["semi"]
+      },
+      {
+        id: "c38",
+        category: "Interpretation",
+        grade: "mostly",
+        claim: "The article's main comparison does not prove AI water use is negligible; it argues that food and AI water claims require context.",
+        support: "The essay repeatedly says data centers can use meaningful water and emphasizes context around cooling, electricity, chips, and food footprint definitions.",
+        caveat: "The framing risks making a local Memphis water-stress issue feel smaller by comparing it to a distributed burger supply chain.",
+        sources: ["semi", "npj", "action", "politico"]
+      }
+    ];
+
+    const grades = {
+      all: { label: "All", className: "" },
+      strong: { label: "Strong", className: "strong" },
+      mostly: { label: "Mostly", className: "mostly" },
+      mixed: { label: "Mixed", className: "mixed" },
+      weak: { label: "Weak", className: "weak" },
+      problem: { label: "Problem", className: "problem" }
+    };
+
+    const metrics = [
+      {
+        value: claims.length,
+        label: "extracted factual and computational claims, with near-duplicates collapsed"
+      },
+      {
+        value: "346M",
+        label: "gallons/year reproduced from the article's Colossus 2 scenario"
+      },
+      {
+        value: "2.35x",
+        label: "recomputed Colossus-to-In-N-Out-store ratio, rounded by the article to about 2.5x"
+      },
+      {
+        value: "11.3M",
+        label: "tokens/gallon implied by 3.9Q tokens and 346M gallons"
+      }
+    ];
+
+    let activeGrade = "all";
+    let activeClaimId = claims[0].id;
+
+    const claimSearch = document.getElementById("claimSearch");
+    const filters = document.getElementById("filters");
+    const claimsBody = document.getElementById("claimsBody");
+    const claimDetail = document.getElementById("claimDetail");
+
+    function gradeChip(grade) {
+      return `<span class="chip ${grades[grade].className}">${grades[grade].label}</span>`;
+    }
+
+    function sourceLinks(ids) {
+      return ids.map((id) => {
+        const source = sources[id];
+        return `<a class="source-link" href="${source.url}" target="_blank" rel="noreferrer">${source.title}</a>`;
+      }).join("");
+    }
+
+    function matchesSearch(claim, search) {
+      if (!search) return true;
+      const haystack = [
+        claim.claim,
+        claim.support,
+        claim.caveat,
+        claim.category,
+        grades[claim.grade].label
+      ].join(" ").toLowerCase();
+      return haystack.includes(search.toLowerCase());
+    }
+
+    function filteredClaims() {
+      const search = claimSearch.value.trim();
+      return claims.filter((claim) => {
+        const gradeMatches = activeGrade === "all" || claim.grade === activeGrade;
+        return gradeMatches && matchesSearch(claim, search);
+      });
+    }
+
+    function renderFilters() {
+      filters.innerHTML = Object.keys(grades).map((key) => {
+        const count = key === "all" ? claims.length : claims.filter((claim) => claim.grade === key).length;
+        return `<button class="filter-button ${activeGrade === key ? "active" : ""}" data-grade="${key}" type="button">${grades[key].label} (${count})</button>`;
+      }).join("");
+
+      filters.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => {
+          activeGrade = button.dataset.grade;
+          render();
+        });
+      });
+    }
+
+    function renderTable() {
+      const rows = filteredClaims();
+      if (!rows.some((claim) => claim.id === activeClaimId) && rows[0]) {
+        activeClaimId = rows[0].id;
+      }
+
+      claimsBody.innerHTML = rows.map((claim) => `
+        <tr data-claim="${claim.id}" class="${claim.id === activeClaimId ? "active-row" : ""}">
+          <td><div class="claim-text">${claim.claim}</div></td>
+          <td>${gradeChip(claim.grade)}</td>
+          <td class="support-cell">${claim.support}</td>
+          <td class="caveat-cell">${claim.caveat}</td>
+          <td><span class="category">${claim.category}</span></td>
+        </tr>
+      `).join("");
+
+      claimsBody.querySelectorAll("tr").forEach((row) => {
+        row.addEventListener("click", () => {
+          activeClaimId = row.dataset.claim;
+          renderTable();
+          renderDetail();
+        });
+      });
+    }
+
+    function renderDetail() {
+      const claim = claims.find((item) => item.id === activeClaimId) || filteredClaims()[0];
+      if (!claim) {
+        claimDetail.innerHTML = `<h3>No matching claims</h3><p>Try a broader search or clear the grade filter.</p>`;
+        return;
+      }
+
+      claimDetail.innerHTML = `
+        <h3>${claim.claim}</h3>
+        <div>${gradeChip(claim.grade)}</div>
+        <p class="detail-label">Why this grade</p>
+        <p>${claim.support}</p>
+        <p class="detail-label">Dis-supporting or cautionary information</p>
+        <p>${claim.caveat}</p>
+        <p class="detail-label">Sources</p>
+        <div class="source-list">${sourceLinks(claim.sources)}</div>
+      `;
+    }
+
+    function renderMetrics() {
+      document.getElementById("metricCards").innerHTML = metrics.map((metric) => `
+        <article class="metric">
+          <span class="metric-value">${metric.value}</span>
+          <span class="metric-label">${metric.label}</span>
+        </article>
+      `).join("");
+    }
+
+    function renderBalance() {
+      const strong = claims.filter((claim) => claim.grade === "strong").length;
+      const mostly = claims.filter((claim) => claim.grade === "mostly").length;
+      const mixed = claims.filter((claim) => claim.grade === "mixed").length;
+      const weak = claims.filter((claim) => claim.grade === "weak").length;
+      const problem = claims.filter((claim) => claim.grade === "problem").length;
+      const bar = document.getElementById("balanceBar");
+      bar.style.setProperty("--strong", strong);
+      bar.style.setProperty("--mostly", mostly);
+      bar.style.setProperty("--mixed", mixed);
+      bar.style.setProperty("--weak", weak);
+      bar.style.setProperty("--bad", problem);
+      document.getElementById("balanceLabel").textContent = `${strong} strong, ${mostly} mostly, ${mixed} mixed, ${weak} weak, ${problem} problem`;
+    }
+
+    function renderSources() {
+      document.getElementById("sourceCatalog").innerHTML = Object.entries(sources).map(([key, source]) => `
+        <li id="source-${key}">
+          <strong>${source.title}</strong>
+          <a href="${source.url}" target="_blank" rel="noreferrer">${source.url}</a>
+          <span>${source.note}</span>
+        </li>
+      `).join("");
+    }
+
+    function render() {
+      renderFilters();
+      renderTable();
+      renderDetail();
+    }
+
+    claimSearch.addEventListener("input", render);
+
+    renderMetrics();
+    renderBalance();
+    renderSources();
+    render();
+  </script>
+</body>
+</html>
